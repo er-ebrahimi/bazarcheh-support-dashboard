@@ -243,7 +243,10 @@ describe('upload and layout', () => {
   it('F-UI-2 root is RTL and message text is dir=auto', async () => {
     await loadApp();
     expect(screen.getByRole('main')).toHaveAttribute('dir', 'rtl');
-    const cell = screen.getByText(/I cannot log in/).closest('td');
+    const cell = screen
+      .getAllByText(/I cannot log in/)
+      .map((el) => el.closest('td'))
+      .find((el) => el !== null);
     expect(cell).toHaveAttribute('dir', 'auto');
   });
 });

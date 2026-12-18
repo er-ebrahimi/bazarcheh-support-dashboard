@@ -17,6 +17,7 @@ export const EXPECTED_MINUTES = ['-1470', '-1455', '-30', '0', '1'];
 
 export async function openWithClock(page: Page, now: Date = NOW): Promise<void> {
   await page.clock.install({ time: now });
+  await page.clock.pauseAt(now);
   await page.goto('/');
 }
 
@@ -27,6 +28,6 @@ export async function uploadCsv(page: Page, file: string): Promise<void> {
   await page.getByTestId('attention-row').first().waitFor();
 }
 
-export async function rowFor(page: Page, id: string) {
+export function rowFor(page: Page, id: string) {
   return page.locator(`[data-testid="attention-row"][data-message-id="${id}"]`);
 }

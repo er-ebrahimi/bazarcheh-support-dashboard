@@ -8,11 +8,18 @@ Status:
   `npm test` 8 failed / 7 passed (plus `businessTime.test.ts` failing to import the
   not-yet-created module); Playwright E2E+smoke 13 failed / 2 passed.
 - **After B1–B8 (backend correctness):** all B unit/API/CLI tests green.
-- **After A1–A6 (Draft API safety):** `pytest` **68 passed / 1 failed**; the only
-  remaining failure is `C-CLI-4` because `predictions.csv` (deliverable D1) is not
-  generated yet. Fixed test-side calendar vectors that wrongly treated
-  Sun 2026-08-23 (1405/06/01, a holiday) as a working day earlier in B.
-- E2E/smoke: still the original red baseline until frontend + D1 land.
+- **After A1–A6 (Draft API safety):** `pytest` 68 passed / 1 failed.
+- **After F1–F7 (Frontend):** `npm test` **21 passed**; `npm run build` green;
+  Playwright E2E+smoke **15 passed**. Only remaining red test across the repo:
+  `C-CLI-4` (needs `predictions.csv`, deliverable D1). Fixed test-side issues
+  found during green-up: selector matching both attention row and table cell in
+  F-UI-2, `rowFor` helper returning a Promise, frozen clock paused via
+  `page.clock.pauseAt` (install alone lets Time flow), Playwright has no
+  `getByDisplayValue` (use `data-testid="draft-text"` count). Fixed product-side
+  bug: `CategoryBreakdown` crashed when backend omitted zero-count categories
+  (now `counts[cat] ?? 0`); backend JSON sanitized `NaN` `order_ref` for CLI and
+  API (`_clean`). Fixed test-side calendar vectors earlier for Sun 2026-08-23
+  (1405/06/01, a holiday).
 
 Paths: backend unit `backend/tests/unit/`, API `backend/tests/api/`, CLI
 `backend/tests/cli/`, frontend unit/component `frontend/src/`, E2E + smoke

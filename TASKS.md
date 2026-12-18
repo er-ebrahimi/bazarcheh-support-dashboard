@@ -99,28 +99,28 @@ Every PR must pass its pre-commit checklist (task S1 / gate V7).
 
 ## 3. Frontend (P0/P1)
 
-- [ ] **F1 — RTL + Persian.** `<html dir="rtl" lang="fa">` (or root wrapper), translate
+- [x] **F1 — RTL + Persian.** `<html dir="rtl" lang="fa">` (or root wrapper), translate
   labels to Persian; `dir="auto"` on customer subject/body and draft text so English
   reads LTR inside.
-- [ ] **F2 — Attention list.** Use API `attention` array instead of `urgent_message_ids`:
+- [x] **F2 — Attention list.** Use API `attention` array instead of `urgent_message_ids`:
   high-severity unanswered incl. not-yet-overdue; sort most overdue first, then
   closest to breach; show remaining/overdue in business time from browser clock.
-- [ ] **F3 — Live countdown, no LLM.** Port business-hours function to TS
+- [x] **F3 — Live countdown, no LLM.** Port business-hours function to TS
   (`frontend/src/format.ts` or `businessTime.ts`); recompute every 30–60s from
   `Date.now()` and per-message `received_at`; no re-upload, no API refetch, no LLM
   call. `data-business-minutes-left` integer (≤ 0 overdue). Vitest table for the
   TS function matching backend cases.
-- [ ] **F4 — Draft UX.** `draft-text` is an editable `<textarea>`; add `draft-approve`
+- [x] **F4 — Draft UX.** `draft-text` is an editable `<textarea>`; add `draft-approve`
   (copies final text), `draft-warning` shown for blocked/failed; draft request only
   on `draft-button` click.
-- [ ] **F5 — Counts.** `urgent-count` shows overdue count (from business minutes ≤ 0 at
+- [x] **F5 — Counts.** `urgent-count` shows overdue count (from business minutes ≤ 0 at
   current clock); attention section heading shows total list count. Keep any other
   existing counters consistent with unique-message denominator.
-- [ ] **F6 — QA hooks audit.** Verify every `data-testid` in README still exists and
+- [x] **F6 — QA hooks audit.** Verify every `data-testid` in README still exists and
   behaves: `upload-input`, `analyze-button`, `urgent-count`, `attention-row`
   (+ `data-message-id`, `data-business-minutes-left`), `draft-button`, `draft-text`,
   `draft-approve`, `draft-warning`.
-- [ ] **F7 — Delegation bug fix.** Fix AttentionList `ids`/`messages` wiring and ensure
+- [x] **F7 — Delegation bug fix.** Fix AttentionList `ids`/`messages` wiring and ensure
   draft state resets per new upload.
 
 ## 4. Deliverables (P0)

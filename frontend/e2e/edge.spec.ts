@@ -163,6 +163,6 @@ test('E2E-9: re-upload resets previous drafts', async ({ page }) => {
   await page.getByTestId('upload-input').setInputFiles(EDGE_CSV);
   await page.getByTestId('analyze-button').click();
   await expect(page.getByTestId('attention-row').first()).toBeVisible();
-  await expect(page.getByDisplayValue('Hello')).toHaveCount(0);
+  await expect(page.getByTestId('draft-text')).toHaveCount(0);
   void NOW;
 });
