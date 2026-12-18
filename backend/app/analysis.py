@@ -31,6 +31,10 @@ def _iso(value: Any) -> str | None:
     return pd.Timestamp(value).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _clean(value: Any) -> Any:
+    return None if value is None or pd.isna(value) else value
+
+
 def enrich(df: pd.DataFrame, now: datetime, settings: Settings) -> pd.DataFrame:
     """Add order_ref, duplicate_of, category and is_urgent columns."""
     df = df.copy()
@@ -65,10 +69,8 @@ def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, A
             "message_id": row.message_id,
             "category": row.category,
             "is_urgent": bool(row.is_urgent),
-            "order_ref": row.order_ref,
-            "duplicate_of": (
-                None if pd.isna(row.duplicate_of) else row.duplicate_of
-            ),
+            "order_ref": _clean(row.order_ref),
+            "duplicate_of": _clean(row.duplicate_of),
         }
         if include_details:
             item.update(
@@ -114,7 +116,7 @@ def _attention(
                 "subject": row.subject,
                 "body": row.body,
                 "customer_id": row.customer_id,
-                "order_ref": row.order_ref,
+                "order_ref": _clean(row.order_ref),
                 "category": row.category,
                 "business_minutes_left": left,
             }
