@@ -10,6 +10,8 @@ React + Vite + TypeScript frontend, CSV in / JSON out. **No database.**
   `urgent-count` = overdue only, feature branch + PR). Tick boxes in the same PR
   that completes them.
 - `docs/UML.md` — as-is architecture with known defects annotated.
+- `docs/STYLE_GUIDE.md` — Google Python + TypeScript style guides adapted for this
+  repo. **Mandatory for every task**; run its pre-commit checklist before pushing.
 
 ## Commands
 - Backend tests (from `backend/`): `python -m pytest` (or one file/one test path:

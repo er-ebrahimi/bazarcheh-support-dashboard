@@ -2,6 +2,10 @@
 
 Check off each box in the same PR that completes it. `[ ]` = todo, `[x]` = done and verified.
 
+**Standards assigned to every task below:** read and follow `docs/STYLE_GUIDE.md`
+(Google Python + TypeScript guides adapted for this repo) before writing code.
+Every PR must pass its pre-commit checklist (task S1 / gate V7).
+
 ## Decisions (from clarification)
 
 | Question | Decision |
@@ -23,6 +27,12 @@ Check off each box in the same PR that completes it. `[ ]` = todo, `[x]` = done 
   (floor toward zero; ≤ 0 = overdue).
 
 ---
+
+## 0. Standards (applies to all tasks)
+
+- [ ] **S1 — Style compliance.** Every change follows `docs/STYLE_GUIDE.md`
+  (Google Python Style Guide for `backend/`, Google TypeScript Style Guide for
+  `frontend/`); touched code complies, untouched code is not reformatted.
 
 ## 1. Backend correctness (P0)
 
@@ -123,6 +133,8 @@ Check off each box in the same PR that completes it. `[ ]` = todo, `[x]` = done 
   `:5173`, `POST http://localhost:5173/api/draft` returns documented shape.
 - [ ] **V5** Smoke upload of `messages_sample.csv` and frozen-clock check of testids in browser.
 - [ ] **V6** Spot-check 20–30 eval predictions against the raw messages for sanity.
+- [ ] **V7** Style gate: `npm run build` (typecheck) green and diff checked against
+  `docs/STYLE_GUIDE.md` pre-commit checklist.
 
 ## Cut (not doing)
 
