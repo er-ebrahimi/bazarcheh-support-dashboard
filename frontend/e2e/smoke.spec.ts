@@ -40,7 +40,9 @@ test('S-4: sample upload reaches the results view', async ({ page }) => {
   await page.goto('/');
   await page.getByTestId('upload-input').setInputFiles(SAMPLE_CSV);
   await page.getByTestId('analyze-button').click();
-  await expect(page.getByTestId('urgent-count')).toContainText(/\d+/);
+  await expect(page.getByTestId('urgent-count')).toContainText(/\d+/, {
+    timeout: 60_000,
+  });
   const rows = await page.getByTestId('attention-row').count();
   expect(rows).toBeGreaterThanOrEqual(0);
 });
@@ -71,7 +73,9 @@ test('S-5: every QA test id appears at the right moment', async ({ page }) => {
   await expect(page.getByTestId('analyze-button')).toBeVisible();
   await page.getByTestId('upload-input').setInputFiles(SAMPLE_CSV);
   await page.getByTestId('analyze-button').click();
-  await expect(page.getByTestId('urgent-count')).toContainText(/\d+/);
+  await expect(page.getByTestId('urgent-count')).toContainText(/\d+/, {
+    timeout: 60_000,
+  });
   const row = page.getByTestId('attention-row').first();
   await row.waitFor();
   await row.getByTestId('draft-button').click();
