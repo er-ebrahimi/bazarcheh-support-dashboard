@@ -25,6 +25,9 @@ def test_u_urg_2_one_minute_short_not_urgent_and_answered_never() -> None:
     late_answer = tehran(2026, 8, 22, 15)
     now = tehran(2026, 8, 22, 16)
     assert is_urgent("high", received, late_answer, now, 2.0) is False
+    # any non-empty answered_at marks it handled, even if later than now
+    future_answer = tehran(2026, 8, 22, 17)
+    assert is_urgent("high", received, future_answer, now, 2.0) is False
 
 
 def test_u_urg_3_low_medium_and_whitespace() -> None:
