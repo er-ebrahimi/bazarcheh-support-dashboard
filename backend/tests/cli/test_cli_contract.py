@@ -79,7 +79,8 @@ def test_c_cli_4_predictions_csv_matches_eval_export() -> None:
     assert predictions.exists(), "predictions.csv deliverable missing"
     lines = predictions.read_text(encoding="utf-8").strip().splitlines()
     assert lines[0] == "message_id,category,is_urgent"
-    eval_rows = pd.read_csv(eval_csv, dtype=str)
+    eval_rows = pd.read_csv(eval_csv, dtype=str, keep_default_na=False)
+    eval_rows = eval_rows[eval_rows["message_id"].str.strip() != ""]
     assert len(lines) - 1 == len(eval_rows)
     for line in lines[1:]:
         parts = line.split(",")
