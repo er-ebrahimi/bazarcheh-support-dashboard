@@ -143,7 +143,7 @@ Every PR must pass its pre-commit checklist (task S1 / gate V7).
 - [x] **V3** CLI command verbatim works:
   `docker compose run --rm backend python -m app.cli analyze --input /data/input.csv --output /data/out.json --now 2026-10-26T10:30:00Z`
   (or native equivalent while Docker daemon is down), output JSON matches schema.
-- [ ] **V4** `docker compose up --build` (needs Docker Desktop running) → dashboard on
+- [x] **V4** `docker compose up --build` (needs Docker Desktop running) → dashboard on
   `:5173`, `POST http://localhost:5173/api/draft` returns documented shape.
 - [x] **V5** Smoke upload of `messages_sample.csv` and frozen-clock check of testids in browser.
 - [x] **V6** Spot-check 20–30 eval predictions against the raw messages for sanity.
