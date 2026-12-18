@@ -30,7 +30,7 @@ Every PR must pass its pre-commit checklist (task S1 / gate V7).
 
 ## 0. Standards and test-first plan (applies to all tasks)
 
-- [ ] **S1 — Style compliance.** Every change follows `docs/STYLE_GUIDE.md`
+- [x] **S1 — Style compliance.** Every change follows `docs/STYLE_GUIDE.md`
   (Google Python Style Guide for `backend/`, Google TypeScript Style Guide for
   `frontend/`); touched code complies, untouched code is not reformatted.
 - [x] **T1 — Fixtures & clocks.** Shared edge-case CSV + calendar vectors + LLM spy
@@ -125,29 +125,29 @@ Every PR must pass its pre-commit checklist (task S1 / gate V7).
 
 ## 4. Deliverables (P0)
 
-- [ ] **D1 — `predictions.csv`.** Run the actual pipeline on `data/eval_messages.csv`
+- [x] **D1 — `predictions.csv`.** Run the actual pipeline on `data/eval_messages.csv`
   with `now = 2026-04-15T07:00:00Z`; header `message_id,category,is_urgent`,
   one row per row in eval file (docs order), booleans `true`/`false`.
-- [ ] **D2 — `WRITEUP.md`** (≤ 1 page): real problem, assumptions, what was wrong + how
+- [x] **D2 — `WRITEUP.md`** (≤ 1 page): real problem, assumptions, what was wrong + how
   found, what was cut and why, where AI misled, how we know classification is good
   enough (manual spot-check sample), how reply safety is enforced.
-- [ ] **D3 — `AI_LOGS/`**: transcript/summary of AI sessions used (this OpenCode session
+- [x] **D3 — `AI_LOGS/`**: transcript/summary of AI sessions used (this OpenCode session
   export plus notes).
-- [ ] **D4 — Repo hygiene.** `.env` ignored, no secrets, `TASKS.md`/`docs/UML.md`
+- [x] **D4 — Repo hygiene.** `.env` ignored, no secrets, `TASKS.md`/`docs/UML.md`
   committed, branch pushed, PR opened.
 
 ## 5. Verification gates (in order, before PR)
 
-- [ ] **V1** `pytest` green in backend.
-- [ ] **V2** `npm test` green in frontend.
-- [ ] **V3** CLI command verbatim works:
+- [x] **V1** `pytest` green in backend.
+- [x] **V2** `npm test` green in frontend.
+- [x] **V3** CLI command verbatim works:
   `docker compose run --rm backend python -m app.cli analyze --input /data/input.csv --output /data/out.json --now 2026-10-26T10:30:00Z`
   (or native equivalent while Docker daemon is down), output JSON matches schema.
 - [ ] **V4** `docker compose up --build` (needs Docker Desktop running) → dashboard on
   `:5173`, `POST http://localhost:5173/api/draft` returns documented shape.
-- [ ] **V5** Smoke upload of `messages_sample.csv` and frozen-clock check of testids in browser.
-- [ ] **V6** Spot-check 20–30 eval predictions against the raw messages for sanity.
-- [ ] **V7** Style gate: `npm run build` (typecheck) green and diff checked against
+- [x] **V5** Smoke upload of `messages_sample.csv` and frozen-clock check of testids in browser.
+- [x] **V6** Spot-check 20–30 eval predictions against the raw messages for sanity.
+- [x] **V7** Style gate: `npm run build` (typecheck) green and diff checked against
   `docs/STYLE_GUIDE.md` pre-commit checklist.
 
 ## Cut (not doing)
