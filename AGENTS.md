@@ -12,6 +12,9 @@ React + Vite + TypeScript frontend, CSV in / JSON out. **No database.**
 - `docs/UML.md` — as-is architecture with known defects annotated.
 - `docs/STYLE_GUIDE.md` — Google Python + TypeScript style guides adapted for this
   repo. **Mandatory for every task**; run its pre-commit checklist before pushing.
+- `docs/TEST_PLAN.md` — test-first (red) plan: backend unit, API, CLI, frontend
+  unit/component, Playwright E2E and smoke tests with IDs and expected behavior.
+  Write the test before the implementation.
 
 ## Commands
 - Backend tests (from `backend/`): `python -m pytest` (or one file/one test path:

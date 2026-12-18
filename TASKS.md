@@ -28,11 +28,22 @@ Every PR must pass its pre-commit checklist (task S1 / gate V7).
 
 ---
 
-## 0. Standards (applies to all tasks)
+## 0. Standards and test-first plan (applies to all tasks)
 
 - [ ] **S1 — Style compliance.** Every change follows `docs/STYLE_GUIDE.md`
   (Google Python Style Guide for `backend/`, Google TypeScript Style Guide for
   `frontend/`); touched code complies, untouched code is not reformatted.
+- [ ] **T1 — Fixtures & clocks.** Shared edge-case CSV + calendar vectors + LLM spy
+  fixture (`docs/TEST_PLAN.md` → Fixtures & clocks).
+- [ ] **T2 — Backend unit tests (red).** Section A (`backend/tests/unit/`) written,
+  all failing for the right reason.
+- [ ] **T3 — API integration tests (red).** Section B (`backend/tests/api/`) written
+  and failing.
+- [ ] **T4 — CLI contract tests (red).** Section C (`backend/tests/cli/`) written
+  and failing.
+- [ ] **T5 — Frontend unit/component tests (red).** Section D written and failing.
+- [ ] **T6 — E2E + smoke tests (red).** Sections E–F written (Playwright dev dep
+  added) and failing; smoke suite defined for post-boot.
 
 ## 1. Backend correctness (P0)
 
