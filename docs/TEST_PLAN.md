@@ -16,6 +16,10 @@ Status:
   `ingest.py` learned Tehran Jalali timestamps (`1405/01/xx`, ASCII and Persian
   digits) and `C-CLI-4` was corrected to count non-empty message rows (blank CSV
   line is not a message).
+- **Follow-up production audit (2026-12-18):** `pytest` **94 passed**; `vitest`
+  **21 passed**; `npm run build` green; Playwright E2E + smoke **15 passed**
+  against compose in clean-clone mode; live-LLM sample upload 200 (~44s);
+  `predictions.csv` matches regenerated CLI output (332 rows).
 - **Docker (V4) verified:** `docker compose up --build -d` built both images;
   both services `Up`; `http://localhost:5173` serves the RTL/Persian production
   bundle; `/api/health` via nginx returns `{"status":"ok"}`; `POST /api/draft`

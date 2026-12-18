@@ -54,3 +54,21 @@
   `2026-04-15T07:00:00Z`.
 - Manual classification spot check: `AI_LOGS/eval-spot-check.md` (30 samples,
   23 plausible, 7 keyword-fallback misses documented in `WRITEUP.md`).
+
+## Production-readiness audit (2026-12-18, later session)
+- Tested both clean-clone mode (no LLM env, keyword fallback) and local `.env`
+  with the live OpenAI-compatible endpoint.
+- Found live-LLM upload of the 652-row sample took >120s (sequential batches
+  exceeded nginx read timeout). Fix: classify batches concurrently (8 workers),
+  nginx read timeout 300s, fenced-JSON tolerance, 15s default LLM timeout.
+- Fixed nginx cached backend IP after backend-only restart (Docker DNS resolver).
+- Hardened draft validation (payback/returning/balance/months/year and Persian
+  repayment phrasings), capped uploads at 20 MiB, ignored `.env*` in Docker
+  build contexts, and made E2E draft-contract test accept either safe draft or
+  blocked shape.
+- Final verification: `pytest` **94 passed**; `vitest` **21 passed**; frontend
+  `npm run build` green; Playwright E2E + smoke **15 passed** against the
+  compose stack in clean-clone mode; live-LLM sample `POST /api/analyze`
+  returned 200 in ~44s; `predictions.csv` still matches regenerated CLI output
+  for all 332 non-empty eval messages. Note: local ignored `.env` holds a live
+  key — never include it in a zip/submission.
