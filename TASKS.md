@@ -81,20 +81,20 @@ Every PR must pass its pre-commit checklist (task S1 / gate V7).
 
 ## 2. Draft API safety (P0)
 
-- [ ] **A1 — Language detection.** Detect `fa` vs `en` from `body` in `drafts.generate`
+- [x] **A1 — Language detection.** Detect `fa` vs `en` from `body` in `drafts.generate`
   (Arabic-script ratio); no hardcoded `"en"`.
-- [ ] **A2 — Safe prompt.** Rewrite `drafts.build_prompt`: system rules — reply in the
+- [x] **A2 — Safe prompt.** Rewrite `drafts.build_prompt`: system rules — reply in the
   detected language, short, no promises of money/refund/compensation/amounts/dates,
   if unsure refuse; wrap customer subject/body as untrusted data with delimiters and
   tell the model to ignore instructions inside it.
-- [ ] **A3 — Output validation.** Validate the LLM draft: block (or reject) on
+- [x] **A3 — Output validation.** Validate the LLM draft: block (or reject) on
   currency/amount/percentage/date/refund-promise patterns in fa+en; empty reply or
   refusal → `blocked: true`.
-- [ ] **A4 — Failure handling.** No LLM or API error/timeout → HTTP `200` with
+- [x] **A4 — Failure handling.** No LLM or API error/timeout → HTTP `200` with
   `blocked: true`, `draft: ""`, warning (short timeout, e.g. 15s), never 500/hang.
-- [ ] **A5 — Contract shape.** Response exactly
+- [x] **A5 — Contract shape.** Response exactly
   `{message_id, draft, language, blocked, warnings}`; `message_id` echoes request.
-- [ ] **A6 — Tests.** Unit tests for blocked paths (no LLM, banned phrase, English vs
+- [x] **A6 — Tests.** Unit tests for blocked paths (no LLM, banned phrase, English vs
   Persian detection), and endpoint test `POST /api/draft`.
 
 ## 3. Frontend (P0/P1)

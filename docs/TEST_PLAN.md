@@ -7,11 +7,12 @@ Status:
 - **Red baseline (2026-12-18):** backend `pytest` 41 failed / 28 passed; frontend
   `npm test` 8 failed / 7 passed (plus `businessTime.test.ts` failing to import the
   not-yet-created module); Playwright E2E+smoke 13 failed / 2 passed.
-- **After B1–B8 (backend correctness):** all B unit/API/CLI tests green
-  (`pytest` 20 failed / 49 passed; remaining failures are Draft-safety A tests +
-  C-CLI-4 `predictions.csv` deliverable). Fixed test-side calendar vectors that
-  wrongly treated Sun 2026-08-23 (1405/06/01, a holiday) as a working day.
-- E2E/smoke: still the original red baseline until frontend + draft API land.
+- **After B1–B8 (backend correctness):** all B unit/API/CLI tests green.
+- **After A1–A6 (Draft API safety):** `pytest` **68 passed / 1 failed**; the only
+  remaining failure is `C-CLI-4` because `predictions.csv` (deliverable D1) is not
+  generated yet. Fixed test-side calendar vectors that wrongly treated
+  Sun 2026-08-23 (1405/06/01, a holiday) as a working day earlier in B.
+- E2E/smoke: still the original red baseline until frontend + D1 land.
 
 Paths: backend unit `backend/tests/unit/`, API `backend/tests/api/`, CLI
 `backend/tests/cli/`, frontend unit/component `frontend/src/`, E2E + smoke
