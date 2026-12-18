@@ -22,6 +22,8 @@ React + Vite + TypeScript frontend, CSV in / JSON out. **No database.**
   `LLM_BASE_URL` and forces SLA=2 via autouse fixture — tests never hit an LLM.
 - Frontend tests (from `frontend/`): `npm test`. Typecheck + build: `npm run build`
   (`tsc --noEmit && vite build`).
+- E2E + smoke tests (from `frontend/`, app on `:5173`): `npm run test:e2e`
+  (Playwright; specs in `frontend/e2e/`, `vitest` excludes them).
 - Native dev (when Docker Desktop daemon is down): backend
   `python -m uvicorn app.api:app --host 127.0.0.1 --port 8000` from `backend/`;
   frontend `npx vite --host 127.0.0.1 --port 5173` from `frontend/` (use `npx vite`

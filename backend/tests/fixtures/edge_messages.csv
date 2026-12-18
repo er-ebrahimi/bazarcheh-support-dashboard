@@ -1,0 +1,21 @@
+message_id,customer_id,channel,received_at,answered_at,subject,body,order_ref,severity_hint
+M-EXACT,C1,email,2026-08-22T06:00:00Z,,Charged twice,"I was charged twice for my order",BZ-48219,high
+M-ALMOST,C2,app,2026-08-22T06:01:00Z,,Parcel missing,"The parcel never arrived and nobody answered",,high
+M-THURSDAY,C3,email,2026-08-20T12:30:00Z,,Card charged,"My card was charged twice yesterday",,high
+M-OLD,C5,web_form,2026-08-17T05:30:00Z,,Login broken,"I cannot log in, the password reset link does not work",,high
+M-DUP-1,C9,telegram,2026-08-17T05:45:00Z,,Payment issue,"سلام، می‌خواهم پرداخت من بررسی شود",,high
+M-DUP-2,C9,telegram,2026-08-17T06:05:00Z,,Payment issue,"سلام، مي خواهم  پرداخت من بررسي شود.",,high
+M-OTHER-CUST,C10,telegram,2026-08-20T06:30:00Z,,Payment issue,"سلام، می‌خواهم پرداخت من بررسی شود",,medium
+M-ANSWERED,C6,email,2026-08-17T05:30:00Z,2026-08-22T06:30:00Z,Login broken,"I cannot log in, the password reset link does not work",,high
+M-LOW,C7,instagram,2026-08-17T05:30:00Z,,Thanks,"Thank you for the fast delivery",,low
+M-MED,C8,app,2026-08-17T05:30:00Z,,Question,"When will my order ship?",,medium
+M-ORD-FA,C11,app,2026-08-22T07:00:00Z,,Order status,"Where is my order?",BZ-۵۵۵۵۵,low
+M-ORD-AR,C12,app,2026-08-22T07:00:00Z,,Order status,"سفارش BZ-٥٥٥٥٦ گم شده",,low
+M-ORD-NONE,C13,web_form,2026-08-22T07:00:00Z,,Hello,"Just saying hello",,low
+M-ORD-LOWER,C14,email,2026-08-22T07:00:00Z,,Order,"status of bz-123 please",,low
+M-INTENT-REFUND,C15,email,2026-08-22T07:00:00Z,,Money back,"The parcel never arrived, I want my money back",,low
+M-INTENT-ACCOUNT,C16,app,2026-08-22T07:00:00Z,,Hacked,"Someone accessed my account and paid with my card",,low
+M-FINGLISH,C17,telegram,2026-08-22T07:00:00Z,,Koli,"salam, bagam ersal nashode",,low
+M-EN,C18,email,2026-08-22T07:00:00Z,,Refund,"Where is my refund?",,low
+M-FA,C19,telegram,2026-08-22T07:00:00Z,,Moshkel,"سلام، پرداخت من مشکل دارد",,low
+M-OTHER,C20,web_form,2026-08-22T07:00:00Z,,Hours,"What are your working hours?",,low

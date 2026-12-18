@@ -33,17 +33,20 @@ Every PR must pass its pre-commit checklist (task S1 / gate V7).
 - [ ] **S1 — Style compliance.** Every change follows `docs/STYLE_GUIDE.md`
   (Google Python Style Guide for `backend/`, Google TypeScript Style Guide for
   `frontend/`); touched code complies, untouched code is not reformatted.
-- [ ] **T1 — Fixtures & clocks.** Shared edge-case CSV + calendar vectors + LLM spy
-  fixture (`docs/TEST_PLAN.md` → Fixtures & clocks).
-- [ ] **T2 — Backend unit tests (red).** Section A (`backend/tests/unit/`) written,
-  all failing for the right reason.
-- [ ] **T3 — API integration tests (red).** Section B (`backend/tests/api/`) written
+- [x] **T1 — Fixtures & clocks.** Shared edge-case CSV + calendar vectors + LLM spy
+  fixture (`docs/TEST_PLAN.md` → Fixtures & clocks). `backend/tests/fixtures/edge_messages.csv`,
+  `frontend/src/__fixtures__/edgeMessages.ts`.
+- [x] **T2 — Backend unit tests (red).** Section A (`backend/tests/unit/`) written,
+  failing for the right reason (baseline recorded in `docs/TEST_PLAN.md`).
+- [x] **T3 — API integration tests (red).** Section B (`backend/tests/api/`) written
   and failing.
-- [ ] **T4 — CLI contract tests (red).** Section C (`backend/tests/cli/`) written
+- [x] **T4 — CLI contract tests (red).** Section C (`backend/tests/cli/`) written
   and failing.
-- [ ] **T5 — Frontend unit/component tests (red).** Section D written and failing.
-- [ ] **T6 — E2E + smoke tests (red).** Sections E–F written (Playwright dev dep
-  added) and failing; smoke suite defined for post-boot.
+- [x] **T5 — Frontend unit/component tests (red).** Section D written and failing
+  (`frontend/src/businessTime.test.ts`, `frontend/src/app.test.tsx`).
+- [x] **T6 — E2E + smoke tests (red).** Sections E–F written (Playwright dev dep
+  added, `frontend/e2e/`) and failing; smoke suite defined for post-boot.
+  Run: `npm run test:e2e` with the app on `:5173`.
 
 ## 1. Backend correctness (P0)
 
