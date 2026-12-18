@@ -4,13 +4,17 @@ from __future__ import annotations
 import re
 
 ORDER_REF_PATTERN = re.compile(r"BZ-([0-9]+)", re.IGNORECASE)
+_DIGIT_TRANSLATION = str.maketrans(
+    "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩",
+    "01234567890123456789",
+)
 
 
 def find_order_ref(text: str | None) -> str | None:
     """Return the first ``BZ-<digits>`` reference in ``text`` (upper-cased prefix)."""
     if not text:
         return None
-    match = ORDER_REF_PATTERN.search(text)
+    match = ORDER_REF_PATTERN.search(text.translate(_DIGIT_TRANSLATION))
     if match is None:
         return None
     return f"BZ-{match.group(1)}"

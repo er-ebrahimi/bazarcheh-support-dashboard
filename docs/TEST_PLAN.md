@@ -1,12 +1,17 @@
 # Test plan (TODO — red first)
 
 Check off each test in the same branch/PR that adds it and turns it green.
-`[ ]` = not written; `[x]` = test written and baseline recorded. Red baseline
-(2026-12-18): backend `pytest` 41 failed / 28 passed; frontend `npm test`
-8 failed / 7 passed (plus `businessTime.test.ts` failing to import the not-yet-created
-module); Playwright E2E+smoke 13 failed / 2 passed. Tests turn green when their
-`TASKS.md` implementation task ships. Every test below is written **before** its
-implementation task and must initially fail (red) for the right reason.
+`[ ]` = not written; `[x]` = test written and baseline recorded.
+
+Status:
+- **Red baseline (2026-12-18):** backend `pytest` 41 failed / 28 passed; frontend
+  `npm test` 8 failed / 7 passed (plus `businessTime.test.ts` failing to import the
+  not-yet-created module); Playwright E2E+smoke 13 failed / 2 passed.
+- **After B1–B8 (backend correctness):** all B unit/API/CLI tests green
+  (`pytest` 20 failed / 49 passed; remaining failures are Draft-safety A tests +
+  C-CLI-4 `predictions.csv` deliverable). Fixed test-side calendar vectors that
+  wrongly treated Sun 2026-08-23 (1405/06/01, a holiday) as a working day.
+- E2E/smoke: still the original red baseline until frontend + draft API land.
 
 Paths: backend unit `backend/tests/unit/`, API `backend/tests/api/`, CLI
 `backend/tests/cli/`, frontend unit/component `frontend/src/`, E2E + smoke

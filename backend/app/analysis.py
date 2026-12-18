@@ -10,9 +10,9 @@ import pandas as pd
 from .classify import classify_messages
 from .config import Settings, get_settings
 from .dedup import mark_duplicates
-from .drafts import prefetch
 from .ingest import load_messages
 from .orders import extract_order_ref
+from .sla import business_seconds_between
 from .urgency import is_urgent
 
 
@@ -66,7 +66,9 @@ def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, A
             "category": row.category,
             "is_urgent": bool(row.is_urgent),
             "order_ref": row.order_ref,
-            "duplicate_of": row.duplicate_of,
+            "duplicate_of": (
+                None if pd.isna(row.duplicate_of) else row.duplicate_of
+            ),
         }
         if include_details:
             item.update(
@@ -91,20 +93,47 @@ def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, A
     }
 
 
+def _attention(
+    df: pd.DataFrame, now: datetime, settings: Settings
+) -> list[dict[str, Any]]:
+    pending = df[
+        (df["severity_hint"] == "high")
+        & (df["answered_at"].isna())
+        & (df["duplicate_of"].isna())
+    ]
+    sla_seconds = settings.urgent_sla_business_hours * 3600.0
+    items: list[dict[str, Any]] = []
+    for row in pending.itertuples(index=False):
+        elapsed = business_seconds_between(row.received_at, now)
+        left = int((sla_seconds - elapsed) / 60.0)
+        items.append(
+            {
+                "message_id": row.message_id,
+                "received_at": _iso(row.received_at),
+                "answered_at": _iso(row.answered_at),
+                "subject": row.subject,
+                "body": row.body,
+                "customer_id": row.customer_id,
+                "order_ref": row.order_ref,
+                "category": row.category,
+                "business_minutes_left": left,
+            }
+        )
+    items.sort(key=lambda item: (item["business_minutes_left"], item["message_id"]))
+    return items
+
+
 def analyze(
     source: str | Path | IO[bytes] | IO[str],
     now: datetime | None = None,
     settings: Settings | None = None,
     include_details: bool = False,
-    prefetch_drafts: bool = False,
 ) -> dict[str, Any]:
     settings = settings or get_settings()
     now = now or datetime.now(timezone.utc)
     df = load_messages(source)
     df = enrich(df, now, settings)
     report = build_report(df, include_details=include_details)
-    if prefetch_drafts:
-        # drafts are generated up front so they are instant when requested
-        urgent = set(report["urgent_message_ids"])
-        prefetch([m for m in report["messages"] if m["message_id"] in urgent], settings)
+    if include_details:
+        report["attention"] = _attention(df, now, settings)
     return report

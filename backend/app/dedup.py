@@ -7,17 +7,28 @@ import unicodedata
 import pandas as pd
 
 _WHITESPACE = re.compile(r"\s+")
+_TRAILING_PUNCT = ".,!?;:؟،؛…\"'«»()[]{}"
+_DIGIT_TRANSLATION = str.maketrans(
+    "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩",
+    "01234567890123456789",
+)
+_LETTER_TRANSLATION = str.maketrans(
+    {"ي": "ی", "ى": "ی", "ك": "ک", "ة": "ه", "\u200c": " ", "\u200d": " "}
+)
 
 
 def normalize_body(text: str) -> str:
     """Canonical form of a message body used for duplicate comparison.
 
-    Applies Unicode NFC composition, collapses runs of whitespace (spaces,
-    tabs, newlines) to a single space, trims, and lower-cases.
+    Folds Persian/Arabic letter and digit variants, treats ZWNJ as a word
+    separator like a space, collapses whitespace, trims trailing punctuation,
+    and lower-cases.
     """
     text = unicodedata.normalize("NFC", text or "")
+    text = text.translate(_DIGIT_TRANSLATION).translate(_LETTER_TRANSLATION)
     text = _WHITESPACE.sub(" ", text)
-    return text.strip().lower()
+    text = text.strip().lower().rstrip(_TRAILING_PUNCT + " ")
+    return text
 
 
 def dedup_key(customer_id: str, body: str) -> str:

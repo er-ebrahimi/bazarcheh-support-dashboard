@@ -4,6 +4,7 @@ from __future__ import annotations
 import pandas as pd
 
 from .config import Settings
+from .dedup import normalize_body
 from .llm import LLMClient, MessageToClassify
 
 KEYWORDS: dict[str, tuple[str, ...]] = {
@@ -33,12 +34,18 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
 }
 
 CATEGORY_ORDER: tuple[str, ...] = ("refund", "payment", "account", "product_quality", "delivery")
+_NORMALIZED_KEYWORDS: dict[str, tuple[str, ...]] = {
+    category: tuple(
+        word for word in (normalize_body(raw) for raw in words) if word
+    )
+    for category, words in KEYWORDS.items()
+}
 
 
 def classify_keywords(subject: str, body: str) -> str:
-    text = f"{subject} {body}".lower()
+    text = normalize_body(f"{subject} {body}")
     for category in CATEGORY_ORDER:
-        if any(word in text for word in KEYWORDS[category]):
+        if any(word in text for word in _NORMALIZED_KEYWORDS[category]):
             return category
     return "other"
 

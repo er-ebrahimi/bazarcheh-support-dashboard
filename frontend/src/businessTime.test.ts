@@ -21,9 +21,10 @@ describe('businessMinutesLeft', () => {
     expect(businessMinutesLeft(received, at('2026-03-25T06:30:00Z'))).toBe(60);
   });
 
-  it('counts only 09:00-17:00 across the night', () => {
+  it('counts only 09:00-17:00 across the night and closed days', () => {
     const received = '2026-08-22T12:30:00Z'; // Sat 16:00 Tehran
-    expect(businessMinutesLeft(received, at('2026-08-23T06:00:00Z'))).toBe(30);
+    // Sun 2026-08-23 is a holiday; Mon 09:30 Tehran counts 30 min
+    expect(businessMinutesLeft(received, at('2026-08-24T06:00:00Z'))).toBe(30);
   });
 
   it('counts nothing on Thursday or Friday', () => {

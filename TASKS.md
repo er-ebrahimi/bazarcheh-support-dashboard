@@ -50,33 +50,33 @@ Every PR must pass its pre-commit checklist (task S1 / gate V7).
 
 ## 1. Backend correctness (P0)
 
-- [ ] **B1 — Business calendar.** Rewrite `backend/app/sla.py`: convert to Tehran time,
+- [x] **B1 — Business calendar.** Rewrite `backend/app/sla.py`: convert to Tehran time,
   business weekdays Sat–Wed (`{5,6,0,1,2}`), hours 09:00–17:00, exclude the 26
   holidays. `business_hours_between(start, end)` half-open. *Done when*: unit tests
   cover a Thursday-evening message starting Saturday 09:00, a Nowruz cluster, and
   exactly-2-hours = urgent.
-- [ ] **B2 — SLA config.** `docker-compose.yml`: `URGENT_SLA_BUSINESS_HOURS: "24"` → `"2"`.
+- [x] **B2 — SLA config.** `docker-compose.yml`: `URGENT_SLA_BUSINESS_HOURS: "24"` → `"2"`.
   *Done when*: CLI run via compose uses 2h.
-- [ ] **B3 — Dedup normalization.** `backend/app/dedup.py`: fold ZWNJ, Arabic yeh/kaf
+- [x] **B3 — Dedup normalization.** `backend/app/dedup.py`: fold ZWNJ, Arabic yeh/kaf
   (`ي→ی`, `ك→ک`), Persian/Arabic-Indic digits → Latin, collapse whitespace,
   strip trailing punctuation, NFC, lowercase. Keep canonical = earliest. *Done when*:
   resend with ZWNJ/digits variation gets `duplicate_of` of original.
-- [ ] **B4 — Order refs.** `backend/app/orders.py`: accept ASCII, Persian and Arabic-Indic
+- [x] **B4 — Order refs.** `backend/app/orders.py`: accept ASCII, Persian and Arabic-Indic
   digits in `order_ref` and body; normalize output to `BZ-<latin digits>`; `null`
   when absent. *Done when*: `BZ-۴۸۲۱۹` → `BZ-48219`.
-- [ ] **B5 — Attention list data.** Add to `/api/analyze` response an `attention` array
+- [x] **B5 — Attention list data.** Add to `/api/analyze` response an `attention` array
   (all high-severity canonical unanswered rows, whether overdue or not), each with
   `message_id`, `received_at`, `answered_at`, `subject`, `body`, `customer_id`,
   `order_ref`, `category`, `business_minutes_left` at `now`. Do **not** change CLI
   output shape (`build_report` public JSON stays identical).
-- [ ] **B6 — Keyword classifier tidy-up.** Ensure Persian keywords match after the same
+- [x] **B6 — Keyword classifier tidy-up.** Ensure Persian keywords match after the same
   normalization used in dedup (yeh/kaf/ZWNJ), and category order = what the customer
   asks for (refund > payment > account > product_quality > delivery, per existing
   priority) — no scope creep beyond making it work.
-- [ ] **B7 — Remove prefetch.** Delete `drafts.prefetch` call in `analysis.py`
+- [x] **B7 — Remove prefetch.** Delete `drafts.prefetch` call in `analysis.py`
   (`prefetch_drafts`) and the function; drafts only on click. Delete stale
   `_CACHE` risk: keep cache but never pre-warm.
-- [ ] **B8 — Backend tests.** Update/add pytest cases covering B1–B5 and the
+- [x] **B8 — Backend tests.** Update/add pytest cases covering B1–B5 and the
   no-LLM fallback path. Run `pytest` in `backend/`.
 
 ## 2. Draft API safety (P0)

@@ -38,8 +38,8 @@ def test_u_sla_3_weekdays_sat_to_wed_only() -> None:
                                   tehran(2026, 8, 20, 17)) == 0.0
     assert business_hours_between(tehran(2026, 8, 21, 9),
                                   tehran(2026, 8, 21, 17)) == 0.0
-    # Saturday, Sunday and Wednesday are open
-    for day in (22, 23, 26):
+    # Saturday, Monday and Wednesday are open (Sun 2026-08-23 is a holiday)
+    for day in (22, 24, 26):
         assert business_hours_between(
             tehran(2026, 8, day, 9), tehran(2026, 8, day, 10)
         ) == pytest.approx(1.0)
@@ -80,9 +80,9 @@ def test_u_sla_6_boundaries_and_reverse_interval() -> None:
     assert business_hours_between(
         tehran(2026, 8, 22, 17), tehran(2026, 8, 23, 9)
     ) == 0.0
-    # Overnight from 17:00 to next day 10:00 = 1 hour
+    # Overnight from Sat 17:00 until Mon 10:00 (Sun is a holiday) = 1 hour
     assert business_hours_between(
-        tehran(2026, 8, 22, 17), tehran(2026, 8, 23, 10)
+        tehran(2026, 8, 22, 17), tehran(2026, 8, 24, 10)
     ) == pytest.approx(1.0)
 
 
