@@ -11,6 +11,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from .analysis import analyze, parse_now
 from .drafts import generate
 
+MAX_UPLOAD_BYTES = 20 * 1024 * 1024
+
 app = FastAPI(title="Bazarcheh Support Triage", version="0.3.0")
 
 app.add_middleware(
@@ -27,13 +29,15 @@ def health() -> dict[str, str]:
 
 
 @app.post("/api/analyze")
-async def analyze_upload(
+def analyze_upload(
     file: UploadFile = File(...),
     now: str | None = Query(default=None, description="ISO-8601 UTC timestamp"),
 ) -> dict[str, Any]:
-    content = await file.read()
+    content = file.file.read(MAX_UPLOAD_BYTES + 1)
     if not content:
         raise HTTPException(status_code=400, detail="uploaded file is empty")
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="uploaded file is too large")
     try:
         reference_time = parse_now(now)
     except ValueError as exc:

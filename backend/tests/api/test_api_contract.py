@@ -6,6 +6,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
+from app import api
 from app.api import app
 from app.llm import LLMClient
 
@@ -198,3 +199,27 @@ def test_i_api_11_llm_timeout_returns_blocked(
     assert set(body) == CONTRACT_KEYS
     assert body["blocked"] is True
     assert body["draft"] == ""
+
+
+def test_i_api_12_classify_failure_falls_back_to_keywords(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("LLM_BASE_URL", "http://stub.invalid")
+
+    def fail(
+        self: LLMClient, messages: list[object]
+    ) -> dict[str, object]:
+        raise httpx.ConnectError("down")
+
+    monkeypatch.setattr(LLMClient, "classify", fail)
+    response = _upload(FIXTURE)
+    assert response.status_code == 200
+    by_id = {m["message_id"]: m for m in response.json()["messages"]}
+    assert by_id["M-FA"]["category"] == "payment"
+    assert by_id["M-INTENT-REFUND"]["category"] == "refund"
+
+
+def test_i_api_13_upload_size_limit(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(api, "MAX_UPLOAD_BYTES", 10)
+    response = _upload(data=b"a" * 11)
+    assert response.status_code == 413

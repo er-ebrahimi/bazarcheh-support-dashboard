@@ -1,6 +1,7 @@
 """Category classification: LLM when configured, keyword rules otherwise."""
 from __future__ import annotations
 
+import httpx
 import pandas as pd
 
 from .config import Settings
@@ -52,21 +53,34 @@ def classify_keywords(subject: str, body: str) -> str:
 
 def classify_messages(df: pd.DataFrame, settings: Settings) -> pd.Series:
     """Return a category per row of ``df``."""
+    fallback = [
+        classify_keywords(s, b)
+        for s, b in zip(df["subject"], df["body"])
+    ]
     if not settings.llm_base_url:
-        return pd.Series(
-            [classify_keywords(s, b) for s, b in zip(df["subject"], df["body"])],
-            index=df.index,
-            dtype=object,
-        )
+        return pd.Series(fallback, index=df.index, dtype=object)
 
     client = LLMClient(settings)
     batch = [
         MessageToClassify(message_id=m, subject=s, body=b)
         for m, s, b in zip(df["message_id"], df["subject"], df["body"])
     ]
-    results = client.classify(batch)
+    try:
+        results = client.classify(batch)
+    except (
+        httpx.HTTPError,
+        ValueError,
+        KeyError,
+        IndexError,
+        TypeError,
+        AttributeError,
+    ):
+        results = {}
     return pd.Series(
-        [results[m].category if m in results else "other" for m in df["message_id"]],
+        [
+            results[m].category if m in results else category
+            for m, category in zip(df["message_id"], fallback)
+        ],
         index=df.index,
         dtype=object,
     )

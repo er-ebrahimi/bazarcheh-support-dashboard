@@ -34,5 +34,5 @@ def get_settings() -> Settings:
         llm_base_url=_optional("LLM_BASE_URL"),
         llm_api_key=_optional("LLM_API_KEY"),
         llm_model=os.environ.get("LLM_MODEL", "").strip() or "gpt-4o-mini",
-        llm_timeout_seconds=float(os.environ.get("LLM_TIMEOUT_SECONDS", "30")),
+        llm_timeout_seconds=float(os.environ.get("LLM_TIMEOUT_SECONDS", "15")),
     )
